@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="description" content="Phona — Bilingual (EN/AR) pronunciation-first English learning mobile app for College students and Kids." />
+<title>Phona · فونا — English Pronunciation & Dictionary</title>
+<meta name="claude:search" content="Phona mobile app prototype for learning English pronunciation in English and Arabic, with separate College and Kids paths, a US/UK dictionary, word quizzes, example sentences with voiceovers, a daily streak and a lock-screen word-of-the-day notification." />
+<!-- Styles: order matters (later files override earlier ones) -->
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/topbar.css" />
+<link rel="stylesheet" href="css/auth.css" />
+<link rel="stylesheet" href="css/chooser.css" />
+<link rel="stylesheet" href="css/workspace.css" />
+<link rel="stylesheet" href="css/pronunciation.css" />
+<link rel="stylesheet" href="css/passages.css" />
+<link rel="stylesheet" href="css/spelling.css" />
+<link rel="stylesheet" href="css/bottom-nav.css" />
+<link rel="stylesheet" href="css/sheets.css" />
+<link rel="stylesheet" href="css/splash.css" />
+<link rel="stylesheet" href="css/kids-age.css" />
+</head>
+<body>
+<div class="stage-backdrop">
+  <div id="phone" class="phone-shell" data-theme="porcelain">
+    <!-- Dreamy white blur layer (shown ONLY inside Kids) -->
+    <div class="kids-blur-layer" aria-hidden="true">
+      <div class="kids-cloud c1"></div>
+      <div class="kids-cloud c2"></div>
+      <div class="kids-cloud c3"></div>
+      <div class="kids-cloud c4"></div>
+    </div>
+
+    <div id="app" style="display:flex;flex-direction:column;flex:1;min-height:0;position:relative;z-index:1;"></div>
+    <div id="overlay-root"></div>
+    <div id="splash-reveal-root"></div>
+    <div id="toast-root"></div>
+  </div>
+</div>
+
+<!-- Scripts: order matters (data → core → screens/tabs/ui → main starts the app) -->
+<script src="js/data/mascots.js"></script>
+<script src="js/data/i18n.js"></script>
+<script src="js/data/words.js"></script>
+<script src="js/data/pronunciation.js"></script>
+<script src="js/data/passages.js"></script>
+<script src="js/data/age-profiles.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/progress.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/screens/topbar.js"></script>
+<script src="js/screens/splash.js"></script>
+<script src="js/screens/kids-age.js"></script>
+<script src="js/screens/auth.js"></script>
+<script src="js/screens/chooser.js"></script>
+<script src="js/tabs/streak-header.js"></script>
+<script src="js/tabs/dictionary.js"></script>
+<script src="js/tabs/pronunciation.js"></script>
+<script src="js/tabs/passages.js"></script>
+<script src="js/tabs/quiz.js"></script>
+<script src="js/ui/bottom-nav.js"></script>
+<script src="js/ui/overlays.js"></script>
+<script src="js/ui/render.js"></script>
+<script src="js/ui/events.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

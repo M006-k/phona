@@ -1,0 +1,71 @@
+/* Phona · Listening and writing passages */
+
+/* =========================
+   PASSAGES (Listening & Writing)
+   ========================= */
+.passage-body {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--col-ink);
+  background: #F8FAFE;
+  padding: 13px;
+  border-radius: 14px;
+  border: 1px solid var(--col-border);
+  direction: ltr;
+  text-align: left;
+}
+.phone-shell[data-theme="kids"] .passage-body {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(59, 183, 245, 0.25);
+  color: var(--kids-ink);
+}
+.hl-word {
+  background: var(--col-accent-soft);
+  color: var(--col-primary);
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  border-bottom: 1.5px solid var(--col-accent);
+}
+.phone-shell[data-theme="kids"] .hl-word.verb {
+  background: var(--kids-pink-soft);
+  color: var(--kids-pink-deep);
+  border-bottom-color: var(--kids-pink);
+}
+.phone-shell[data-theme="kids"] .hl-word.noun {
+  background: var(--kids-bblue-soft);
+  color: var(--kids-bblue-deep);
+  border-bottom-color: var(--kids-bblue);
+}
+.phone-shell[data-theme="kids"] .hl-word.slang {
+  background: linear-gradient(135deg, var(--kids-pink-soft), var(--kids-bblue-soft));
+  color: #9D1E63;
+  border-bottom-color: var(--kids-pink);
+}
+.passage-ar {
+  margin-top: 8px;
+  font-family: var(--font-ar);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--col-muted);
+  direction: rtl;
+  text-align: right;
+}
+.write-box {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--col-border);
+  background: #FFFFFF;
+  font-size: 13.5px;
+  resize: vertical;
+  min-height: 68px;
+  outline: none;
+}
+.write-box:focus { border-color: var(--col-accent); }
+.phone-shell[data-theme="kids"] .write-box {
+  border-color: rgba(255, 118, 178, 0.30);
+}

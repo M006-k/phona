@@ -1,0 +1,531 @@
+/* Phona · Inside a path: streak bar, dialect row, kids banner, dictionary word cards */
+
+/* =========================
+   SHARED WORKSPACE SECTIONS
+   ========================= */
+.section-pad { padding: 14px 16px 0; }
+
+/* Daily Streak Banner */
+.streak-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--col-border);
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  text-align: start;
+  transition: transform 0.15s ease;
+}
+.streak-bar:active { transform: scale(0.985); }
+.phone-shell[data-theme="kids"] .streak-bar {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 22px rgba(255, 98, 165, 0.10);
+}
+.streak-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.streak-flame {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #FEF3C7;
+  color: #D97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+.phone-shell[data-theme="kids"] .streak-flame {
+  background: linear-gradient(135deg, #FFE4F0, #DFF4FF);
+}
+.streak-title { font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+.streak-sub { font-size: 11.5px; color: var(--col-muted); margin-top: 2px; }
+.phone-shell[data-theme="kids"] .streak-sub { color: var(--kids-muted); }
+.streak-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  direction: ltr;
+}
+.s-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #E2E8F0;
+}
+.s-dot.done { background: var(--col-accent); }
+.phone-shell[data-theme="kids"] .s-dot.done {
+  background: linear-gradient(135deg, var(--kids-pink), var(--kids-bblue));
+}
+.s-dot.today {
+  outline: 2px solid #F59E0B;
+  outline-offset: 1px;
+  background: #FCD34D;
+}
+
+/* Global Dialect Bar (US / UK) */
+.dialect-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+.dialect-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--col-muted);
+}
+.phone-shell[data-theme="kids"] .dialect-label { color: var(--kids-muted); }
+.dialect-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--pill);
+  background: #E8F0FE;
+  border: 1px solid var(--col-border);
+  direction: ltr;
+}
+.phone-shell[data-theme="kids"] .dialect-toggle {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(59, 183, 245, 0.35);
+}
+.dialect-toggle button {
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--col-muted);
+  transition: all 0.2s ease;
+}
+.phone-shell[data-theme="kids"] .dialect-toggle button { color: var(--kids-muted); }
+.dialect-toggle button.active {
+  background: var(--col-primary);
+  color: #FFFFFF;
+}
+.phone-shell[data-theme="kids"] .dialect-toggle button.active {
+  background: var(--kids-bblue-deep);
+  color: #FFFFFF;
+}
+
+/* Pick Your Age Toggle (ONLY Kids) */
+.age-picker-card {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(255, 98, 165, 0.12);
+}
+.age-picker-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--kids-pink-deep);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.age-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.age-btn {
+  padding: 9px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(255, 130, 185, 0.22);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+  transition: all 0.2s ease;
+}
+.age-btn img {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 8px rgba(15, 30, 58, 0.10);
+  flex-shrink: 0;
+}
+.age-btn strong { display: block; font-size: 13px; color: var(--kids-ink); }
+.age-btn span { display: block; font-size: 11px; color: var(--kids-muted); }
+.age-btn.active {
+  background: linear-gradient(135deg, #FF6BA9 0%, #44BCFA 100%);
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(255, 98, 165, 0.28);
+}
+.age-btn.active strong, .age-btn.active span { color: #FFFFFF; }
+.age-btn.active img {
+  border-color: rgba(255, 255, 255, 0.96);
+}
+
+/* Kids hero mascot banner */
+.kids-banner {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 230, 241, 0.88), rgba(255, 255, 255, 0.85) 52%, rgba(226, 244, 255, 0.9));
+  backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 26px rgba(59, 183, 245, 0.14);
+}
+.kids-banner img {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 20px rgba(255, 98, 165, 0.18);
+  flex-shrink: 0;
+  animation: gentleBob 3.6s ease-in-out infinite;
+}
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.kids-banner h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--kids-ink);
+  margin-bottom: 3px;
+}
+.kids-banner p {
+  font-size: 12px;
+  color: var(--kids-muted);
+  line-height: 1.45;
+}
+
+/* Section Headings */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+.sec-head h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.phone-shell[data-theme="college"] .sec-head h2 {
+  font-family: var(--font-serif);
+  color: var(--col-primary);
+  font-size: 19px;
+}
+body.lang-ar .phone-shell[data-theme="college"] .sec-head h2 {
+  font-family: var(--font-ar);
+  font-size: 17px;
+}
+.phone-shell[data-theme="kids"] .sec-head h2 { color: var(--kids-ink); }
+.sec-meta {
+  font-size: 12px;
+  color: var(--col-muted);
+  font-weight: 600;
+}
+.phone-shell[data-theme="kids"] .sec-meta { color: var(--kids-pink-deep); }
+
+/* Search Input */
+.search-box {
+  position: relative;
+  margin-bottom: 10px;
+}
+.search-box input {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border-radius: var(--pill);
+  border: 1px solid var(--col-border);
+  background: #FFFFFF;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+body.lang-ar .search-box input { padding: 11px 38px 11px 14px; }
+.search-box input:focus {
+  border-color: var(--col-accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+.phone-shell[data-theme="kids"] .search-box input {
+  border-color: rgba(255, 118, 178, 0.30);
+  background: rgba(255, 255, 255, 0.88);
+}
+.phone-shell[data-theme="kids"] .search-box input:focus {
+  border-color: var(--kids-pink);
+  box-shadow: 0 0 0 3px rgba(255, 98, 165, 0.15);
+}
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-subtle);
+  pointer-events: none;
+}
+body.lang-ar .search-icon { left: auto; right: 13px; }
+
+/* Filter Chips */
+.chip-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.chip-strip::-webkit-scrollbar { display: none; }
+.f-chip {
+  padding: 6px 12px;
+  border-radius: var(--pill);
+  background: #FFFFFF;
+  border: 1px solid var(--col-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--col-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+.f-chip.active {
+  background: var(--col-primary);
+  border-color: var(--col-primary);
+  color: #FFFFFF;
+}
+.phone-shell[data-theme="kids"] .f-chip {
+  border-color: rgba(255, 118, 178, 0.25);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--kids-muted);
+}
+.phone-shell[data-theme="kids"] .f-chip.active {
+  background: linear-gradient(135deg, var(--kids-pink), var(--kids-bblue));
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+/* Dictionary Word Cards */
+.word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+.word-card {
+  background: #FFFFFF;
+  border: 1px solid var(--col-border);
+  border-radius: 18px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.14s ease, border-color 0.2s ease;
+}
+.word-card:hover { border-color: #A4C0F0; }
+.phone-shell[data-theme="kids"] .word-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(255, 98, 165, 0.08);
+}
+.word-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.word-term-btn {
+  text-align: start;
+  flex: 1;
+  min-width: 0;
+}
+.word-en {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--col-primary);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.phone-shell[data-theme="kids"] .word-en {
+  color: var(--kids-ink);
+  font-size: 20px;
+}
+.word-ar {
+  font-family: var(--font-ar);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--col-accent);
+  margin-top: 2px;
+  direction: rtl;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.phone-shell[data-theme="kids"] .word-ar { color: var(--kids-pink-deep); }
+
+.pos-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--pill);
+  background: var(--col-accent-soft);
+  color: var(--col-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.pos-pill.noun { background: #E1F3FE; color: #0B6FA8; }
+.phone-shell[data-theme="kids"] .pos-pill.verb { background: #FFE6F1; color: #C2256E; }
+.pos-pill.adj { background: #E6F6F0; color: #12805C; }
+.phone-shell[data-theme="kids"] .pos-pill.slang { background: linear-gradient(135deg, #FFE4F0, #E2F4FF); color: #A22068; }
+.pos-pill.done { background: var(--ok-soft); color: var(--ok); }
+
+/* Spelling letter tiles (Kids 3-10) */
+.tile-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+  direction: ltr;
+}
+.letter-tile {
+  min-width: 24px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--kids-bblue-soft);
+  border: 1px solid rgba(59, 183, 245, 0.35);
+  color: var(--kids-bblue-deep);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.letter-tile.vowel {
+  background: var(--kids-pink-soft);
+  border-color: rgba(255, 98, 165, 0.35);
+  color: var(--kids-pink-deep);
+}
+.letter-tile.big {
+  min-width: 34px;
+  height: 38px;
+  font-size: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.letter-tile.big:active { transform: scale(0.9); }
+
+.word-audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  direction: ltr;
+}
+.audio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--pill);
+  background: #F4F8FF;
+  border: 1px solid var(--col-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--col-primary);
+  transition: all 0.16s ease;
+}
+.audio-chip .ipa {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--col-muted);
+}
+.audio-chip.playing {
+  background: var(--col-primary);
+  border-color: var(--col-primary);
+  color: #FFFFFF;
+}
+.audio-chip.playing .ipa { color: #DCE8FF; }
+.phone-shell[data-theme="kids"] .audio-chip {
+  background: #FFFFFF;
+  border-color: rgba(59, 183, 245, 0.32);
+  color: var(--kids-bblue-deep);
+}
+.phone-shell[data-theme="kids"] .audio-chip.uk {
+  border-color: rgba(255, 98, 165, 0.32);
+  color: var(--kids-pink-deep);
+}
+.phone-shell[data-theme="kids"] .audio-chip.playing {
+  background: var(--kids-bblue-deep);
+  color: #FFFFFF;
+}
+.phone-shell[data-theme="kids"] .audio-chip.uk.playing {
+  background: var(--kids-pink-deep);
+  color: #FFFFFF;
+}
+
+/* Per-word example + native voiceover + inline quiz (inside each dictionary card) */
+.word-example {
+  margin: 8px 0 8px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: var(--col-accent-soft);
+}
+.phone-shell[data-theme="kids"] .word-example { background: var(--kids-bblue-soft); }
+.we-label { font-size: 11px; font-weight: 800; color: var(--col-muted); margin-bottom: 2px; }
+.phone-shell[data-theme="kids"] .we-label { color: var(--kids-muted); }
+.we-en { font-size: 13.5px; font-weight: 600; line-height: 1.45; text-align: left; }
+.we-ar { font-family: var(--font-ar); font-size: 13px; color: var(--ink-muted); margin-top: 2px; text-align: right; }
+.we-voices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.mini-action.on { outline: 2px solid currentColor; outline-offset: 1px; }
+.card-quiz { margin-top: 8px; }
+.cq-q { font-size: 13.5px; font-weight: 700; line-height: 1.45; margin-bottom: 7px; }
+.cq-opts { display: flex; flex-direction: column; gap: 6px; }
+.cq-opts .choice-btn { text-align: start; padding: 9px 12px; font-size: 13px; }
+.word-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(15, 30, 58, 0.08);
+}
+.mini-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--col-accent);
+  padding: 4px 9px;
+  border-radius: var(--pill);
+  background: var(--col-accent-soft);
+}
+.phone-shell[data-theme="kids"] .mini-action {
+  color: var(--kids-pink-deep);
+  background: var(--kids-pink-soft);
+}
+.mini-action.clip-btn {
+  color: var(--kids-bblue-deep);
+  background: var(--kids-bblue-soft);
+}

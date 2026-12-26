@@ -1,0 +1,166 @@
+/* Phona · Stage 2: College / Kids tree chooser */
+
+/* =========================
+   STAGE 2: POST-SIGN-IN CATEGORY TREE CHOOSER (Porcelain white, NO pink wash)
+   ========================= */
+.chooser-wrap {
+  padding: 12px 18px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.chooser-head {
+  text-align: center;
+  padding: 4px 6px 2px;
+}
+.chooser-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--pill);
+  background: #FFFFFF;
+  border: 1px solid var(--porcelain-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--landing-blue);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 10px;
+}
+.chooser-head h1 {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+body.lang-ar .chooser-head h1 { font-family: var(--font-ar); font-size: 22px; }
+.chooser-head p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* Visual branching tree connector */
+.tree-connector {
+  width: 100%;
+  height: 34px;
+  display: block;
+  margin: -6px auto -4px;
+}
+
+.tree-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tree-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 18px;
+  border: 1.5px solid var(--porcelain-border);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-md);
+  text-align: start;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.tree-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 30, 58, 0.11); }
+.tree-card:active { transform: scale(0.985); }
+
+.tree-card.college-card {
+  border-color: #C7DAFA;
+  background: linear-gradient(155deg, #FFFFFF 0%, #F2F7FF 100%);
+}
+.tree-card.kids-card {
+  border-color: #CBE7F9;
+  background: linear-gradient(155deg, #FFFFFF 0%, #EFF9FF 100%);
+}
+.tree-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tree-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.college-card .tree-icon-box {
+  background: linear-gradient(145deg, #0F3D8C, #1D4ED8);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(15, 61, 140, 0.22);
+}
+.kids-card .tree-icon-box {
+  background: #DBECFC;
+  border: 2.5px solid #FFFFFF;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 8px 18px rgba(28, 152, 220, 0.20);
+}
+.kids-card .tree-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tree-card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--col-primary);
+  letter-spacing: -0.01em;
+}
+.kids-card .tree-card-title { color: #0B6FA8; }
+.tree-card-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.tree-branches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.branch-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  background: #E8F0FE;
+  color: #0F3D8C;
+}
+.kids-card .branch-tag {
+  background: #E1F3FE;
+  color: #0B6FA8;
+}
+.tree-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.college-card .tree-cta {
+  background: var(--col-primary);
+  color: #FFFFFF;
+}
+.kids-card .tree-cta {
+  background: #1C98DC;
+  color: #FFFFFF;
+}
+.signout-row {
+  text-align: center;
+  padding-top: 4px;
+}

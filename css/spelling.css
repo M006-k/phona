@@ -1,0 +1,30 @@
+/* Phona · Kids 3-10 letter builder */
+
+/* =========================
+   SPELLING BUILDER (Kids 3-10)
+   ========================= */
+.builder-slots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0;
+  direction: ltr;
+}
+.b-slot {
+  width: 38px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px dashed rgba(59, 183, 245, 0.5);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--kids-pink-deep);
+}
+.b-slot.filled {
+  border-style: solid;
+  border-color: var(--kids-pink);
+  background: var(--kids-pink-soft);
+}

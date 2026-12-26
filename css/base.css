@@ -1,0 +1,87 @@
+/* Phona · Reset, colour tokens (porcelain / college / kids), fonts, buttons */
+
+/* =========================
+   BASE RESET & DESIGN TOKENS
+   ========================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+  --font-ar: "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Porcelain / Creamy white landing palette (NO pink on landing!) */
+  --porcelain: #FAF7F2;
+  --porcelain-soft: #F3EFE7;
+  --porcelain-card: #FFFFFF;
+  --porcelain-border: #E5DED2;
+  --landing-blue: #1648A6;
+  --landing-blue-mid: #2563EB;
+  --landing-blue-soft: #EAF1FC;
+  --ink: #132039;
+  --ink-muted: #52607A;
+  --ink-subtle: #78849B;
+
+  /* College palette (Deep bright blue & crisp white) */
+  --col-bg: #F4F8FF;
+  --col-surface: #FFFFFF;
+  --col-primary: #0F3D8C;
+  --col-accent: #1D4ED8;
+  --col-accent-soft: #E8F0FE;
+  --col-border: #D6E2F5;
+  --col-ink: #0F1E3A;
+  --col-muted: #4C5F80;
+
+  /* Kids palette (Bright/hue pink + baby blue + white blur — ONLY inside Kids!) */
+  --kids-pink: #FF62A5;
+  --kids-pink-deep: #D9387D;
+  --kids-pink-soft: #FFE6F1;
+  --kids-pink-bg: #FFF1F7;
+  --kids-bblue: #3BB7F5;
+  --kids-bblue-deep: #0E7DC2;
+  --kids-bblue-soft: #E2F4FF;
+  --kids-border: rgba(255, 130, 185, 0.28);
+  --kids-border-blue: rgba(59, 183, 245, 0.30);
+  --kids-ink: #27223B;
+  --kids-muted: #61587A;
+
+  /* Status */
+  --ok: #12805C;
+  --ok-soft: #E6F6F0;
+  --err: #C9304E;
+  --err-soft: #FCEBEF;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+
+  --shadow-sm: 0 2px 8px rgba(15, 30, 58, 0.05);
+  --shadow-md: 0 10px 28px rgba(15, 30, 58, 0.08);
+  --shadow-lg: 0 20px 50px rgba(15, 30, 58, 0.16);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --pill: 9999px;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: #EAE6DF;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.lang-ar {
+  font-family: var(--font-ar);
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}

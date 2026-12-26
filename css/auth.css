@@ -1,0 +1,178 @@
+/* Phona · Stage 1: sign-in screen (porcelain + blue word scroll) */
+
+/* =========================
+   STAGE 1: AUTH / WELCOME (Porcelain White + Blue Word Scroll, NO PINK)
+   ========================= */
+.auth-wrap {
+  padding: 14px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.marquee-band {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0 12px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  direction: ltr;
+}
+.marquee-row {
+  display: flex;
+  width: max-content;
+  gap: 10px;
+  animation: scrollLeft 28s linear infinite;
+}
+.marquee-row.rev {
+  animation: scrollRight 34s linear infinite;
+}
+.marquee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--pill);
+  background: var(--landing-blue-soft);
+  border: 1px solid #CFDFF9;
+  color: var(--landing-blue);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.marquee-chip .m-ipa {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: #3B67B6;
+}
+.marquee-chip.solid {
+  background: var(--landing-blue);
+  border-color: var(--landing-blue);
+  color: #FFFFFF;
+}
+.marquee-chip.solid .m-ipa {
+  color: #CBE0FF;
+}
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes scrollRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.auth-hero {
+  padding: 2px 22px;
+  text-align: center;
+}
+.auth-logo-mark {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 21px;
+  background: linear-gradient(145deg, #1648A6, #0F3478);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px rgba(22, 72, 166, 0.24);
+}
+.auth-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0;
+}
+body.lang-ar .auth-hero h1 { font-family: var(--font-ar); line-height: 1.3; font-size: 26px; }
+
+.auth-card {
+  margin: 0 18px;
+  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--porcelain-border);
+  box-shadow: var(--shadow-md);
+}
+.auth-card h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.text-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--porcelain-border);
+  background: #FCFBF9;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.text-input:focus {
+  border-color: var(--landing-blue-mid);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.input-error {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--err);
+  font-weight: 600;
+}
+.btn-primary-blue {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #1648A6, #0F3478);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(22, 72, 166, 0.25);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.btn-primary-blue:active { transform: scale(0.98); }
+
+.demo-row {
+  margin-top: 12px;
+  text-align: center;
+}
+.link-btn {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--landing-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notif-note-strip {
+  margin: 0 18px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: var(--landing-blue-soft);
+  border: 1px solid #D3E2FA;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #1B3B78;
+  line-height: 1.45;
+}

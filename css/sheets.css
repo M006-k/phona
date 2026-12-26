@@ -1,0 +1,350 @@
+/* Phona · Pop-ups: word sheet, streak, IPA guide, lock-screen notification, toast */
+
+/* =========================
+   MODALS / SHEETS / POP-UPS
+   ========================= */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: rgba(12, 24, 48, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.18s ease;
+}
+.overlay.center {
+  align-items: center;
+  padding: 18px;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.sheet {
+  width: 100%;
+  max-height: 88%;
+  overflow-y: auto;
+  border-radius: 26px 26px 0 0;
+  background: #FFFFFF;
+  padding: 14px 18px 26px;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.overlay.center .sheet {
+  border-radius: 26px;
+  max-height: 86%;
+}
+@keyframes slideUp { from { transform: translateY(36px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: #D4DCE8;
+  margin: 0 auto 12px;
+}
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pill);
+  background: #F1F5F9;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.detail-box {
+  border-radius: 16px;
+  padding: 12px 13px;
+  background: #F4F8FF;
+  border: 1px solid var(--col-border);
+  margin-top: 10px;
+}
+.phone-shell[data-theme="kids"] .detail-box {
+  background: linear-gradient(135deg, #FFF5FA, #F1FAFF);
+  border-color: rgba(255, 118, 178, 0.22);
+}
+.detail-box h4 {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--col-primary);
+  margin-bottom: 6px;
+}
+.phone-shell[data-theme="kids"] .detail-box h4 { color: var(--kids-pink-deep); }
+
+/* Waveform visualizer */
+.wave-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+.wave-indicator i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 99px;
+  background: currentColor;
+  animation: waveBar 0.7s ease-in-out infinite alternate;
+}
+.wave-indicator i:nth-child(2) { animation-delay: 0.15s; height: 10px; }
+.wave-indicator i:nth-child(3) { animation-delay: 0.3s; height: 7px; }
+@keyframes waveBar { from { transform: scaleY(0.45); } to { transform: scaleY(1.2); } }
+
+/* Lock-Screen Mobile Notification Overlay (ONLY place Word of the Day lives!) */
+.lockscreen-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  background:
+    radial-gradient(circle at 25% 15%, #1E40AF 0%, transparent 50%),
+    radial-gradient(circle at 80% 75%, #0C2A63 0%, transparent 55%),
+    linear-gradient(170deg, #091326 0%, #0F2347 55%, #07101F 100%);
+  color: #FFFFFF;
+  padding: 20px 18px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: fadeIn 0.22s ease;
+}
+.phone-shell[data-theme="kids"] .lockscreen-overlay {
+  background:
+    radial-gradient(circle at 20% 20%, #8A2C63 0%, transparent 52%),
+    radial-gradient(circle at 82% 72%, #115E8F 0%, transparent 56%),
+    linear-gradient(170deg, #1E1730 0%, #2B2040 55%, #171E36 100%);
+}
+.ls-top { text-align: center; padding-top: 8px; }
+.ls-date { font-size: 13.5px; color: rgba(255,255,255,0.78); font-weight: 600; }
+.ls-clock { font-size: 56px; font-weight: 300; letter-spacing: -0.04em; line-height: 1.05; margin-top: 2px; direction: ltr; }
+.ls-label {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.88);
+  letter-spacing: 0.03em;
+}
+
+.ls-notif-card {
+  background: rgba(255, 255, 255, 0.94);
+  color: #132039;
+  border-radius: 22px;
+  padding: 15px 16px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+}
+.ls-notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  color: #52607A;
+  font-weight: 700;
+}
+.ls-app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #0F3D8C;
+}
+.phone-shell[data-theme="kids"] .ls-app-badge { color: #C2256E; }
+.ls-word {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0F3D8C;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.phone-shell[data-theme="kids"] .ls-word { color: #C2256E; }
+.ls-ar {
+  font-family: var(--font-ar);
+  font-size: 16px;
+  font-weight: 700;
+  color: #1D4ED8;
+  direction: rtl;
+}
+.phone-shell[data-theme="kids"] .ls-ar { color: #0B6FA8; }
+.ls-body { font-size: 13px; color: #334155; line-height: 1.5; margin-top: 6px; }
+.ls-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+.ls-btn {
+  padding: 8px 12px;
+  border-radius: var(--pill);
+  font-size: 12px;
+  font-weight: 700;
+  background: #E8F0FE;
+  color: #0F3D8C;
+}
+.ls-btn.primary {
+  background: #0F3D8C;
+  color: #FFFFFF;
+}
+.phone-shell[data-theme="kids"] .ls-btn { background: #FFE6F1; color: #C2256E; }
+.phone-shell[data-theme="kids"] .ls-btn.primary {
+  background: linear-gradient(135deg, var(--kids-pink), var(--kids-bblue));
+  color: #FFFFFF;
+}
+.ls-schedule {
+  margin-top: 12px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px;
+  padding: 11px 13px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.9);
+}
+.ls-times {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  direction: ltr;
+}
+.ls-time-btn {
+  padding: 5px 10px;
+  border-radius: var(--pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.14);
+  color: #FFFFFF;
+}
+.ls-time-btn.active { background: #FFFFFF; color: #0F2347; }
+.ls-dismiss {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--pill);
+  background: rgba(255,255,255,0.16);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+/* Toast */
+.toast {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  background: #132039;
+  color: #FFFFFF;
+  padding: 9px 15px;
+  border-radius: var(--pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+  animation: fadeIn 0.16s ease;
+}
+.toast.top { bottom: auto; top: 64px; }
+
+/* Generic utility buttons */
+.btn-soft {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--col-accent-soft);
+  color: var(--col-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-solid {
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--col-primary);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.phone-shell[data-theme="kids"] .btn-soft {
+  background: var(--kids-bblue-soft);
+  color: var(--kids-bblue-deep);
+}
+.phone-shell[data-theme="kids"] .btn-solid {
+  background: linear-gradient(135deg, var(--kids-pink), var(--kids-bblue));
+  color: #FFFFFF;
+}
+.muted-note {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  line-height: 1.45;
+}
+.feedback-banner {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.feedback-banner.ok { background: var(--ok-soft); color: var(--ok); }
+.feedback-banner.err { background: var(--err-soft); color: var(--err); }
+.progress-bar-bg {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: #E4ECF8;
+  overflow: hidden;
+}
+.phone-shell[data-theme="kids"] .progress-bar-bg { background: rgba(255, 255, 255, 0.85); }
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--col-accent);
+  transition: width 0.3s ease;
+}
+.phone-shell[data-theme="kids"] .progress-bar-fill {
+  background: linear-gradient(90deg, var(--kids-pink), var(--kids-bblue));
+}
+.speed-pill {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--pill);
+  background: #E8F0FE;
+  direction: ltr;
+}
+.phone-shell[data-theme="kids"] .speed-pill { background: rgba(255,255,255,0.85); }
+.speed-pill button {
+  padding: 3px 9px;
+  border-radius: var(--pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--col-muted);
+}
+.speed-pill button.active {
+  background: var(--col-primary);
+  color: #FFFFFF;
+}
+.phone-shell[data-theme="kids"] .speed-pill button.active {
+  background: var(--kids-pink-deep);
+  color: #FFFFFF;
+}

@@ -1,0 +1,98 @@
+/* Phona · Phone frame, theme backgrounds, kids cloud blur, scroll area */
+
+/* Outer shell — sleek centered mobile viewport on desktop, edge-to-edge on phones */
+.stage-backdrop {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: radial-gradient(circle at 20% 20%, #F2EFE9 0%, #E6E2DA 60%, #DDD8CE 100%);
+  padding: 0;
+}
+@media (min-width: 560px) {
+  .stage-backdrop {
+    padding: 20px 16px;
+    align-items: center;
+  }
+}
+
+.phone-shell {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100vh;
+  height: 100dvh; /* one screen tall: content scrolls inside, pop-ups stay on screen */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--porcelain);
+  isolation: isolate;
+  transition: background 0.35s ease;
+}
+@media (min-width: 560px) {
+  .phone-shell {
+    height: min(860px, calc(100dvh - 40px));
+    min-height: 680px;
+    border-radius: 36px;
+    box-shadow: 0 28px 70px rgba(15, 28, 52, 0.22), 0 0 0 1px rgba(255,255,255,0.6) inset;
+  }
+}
+
+/* Theme states on phone-shell */
+.phone-shell[data-theme="porcelain"] {
+  background: var(--porcelain);
+  color: var(--ink);
+}
+.phone-shell[data-theme="college"] {
+  background: var(--col-bg);
+  color: var(--col-ink);
+}
+.phone-shell[data-theme="kids"] {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 118, 178, 0.42) 0%, rgba(255, 255, 255, 0) 48%),
+    radial-gradient(circle at 88% 18%, rgba(86, 196, 252, 0.42) 0%, rgba(255, 255, 255, 0) 50%),
+    radial-gradient(circle at 80% 85%, rgba(255, 148, 198, 0.36) 0%, rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 15% 80%, rgba(115, 206, 255, 0.35) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(160deg, #FFF5FA 0%, #FFFFFF 48%, #EEF9FF 100%);
+  color: var(--kids-ink);
+}
+
+/* Blurred white dreamy cloud layer ONLY inside Kids */
+.kids-blur-layer {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.phone-shell[data-theme="kids"] .kids-blur-layer {
+  display: block;
+}
+.kids-cloud {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(42px);
+  opacity: 0.72;
+}
+.kids-cloud.c1 { width: 220px; height: 220px; background: rgba(255, 255, 255, 0.85); top: 80px; left: -50px; }
+.kids-cloud.c2 { width: 200px; height: 200px; background: rgba(255, 152, 201, 0.42); top: 240px; right: -45px; }
+.kids-cloud.c3 { width: 240px; height: 240px; background: rgba(98, 202, 255, 0.34); bottom: 90px; left: -30px; }
+.kids-cloud.c4 { width: 170px; height: 170px; background: rgba(255, 255, 255, 0.9); bottom: 180px; right: 20px; }
+
+/* Scrollable main region */
+.main-scroll {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 24px;
+}
+.main-scroll.has-nav {
+  padding-bottom: 88px;
+}
+.main-scroll::-webkit-scrollbar { width: 4px; }
+.main-scroll::-webkit-scrollbar-thumb { background: rgba(15, 30, 58, 0.12); border-radius: 99px; }

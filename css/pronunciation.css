@@ -1,0 +1,154 @@
+/* Phona · Pronunciation lab, minimal pairs, slang clips */
+
+/* =========================
+   PRONUNCIATION LAB / CLIPS
+   ========================= */
+.lab-card {
+  background: #FFFFFF;
+  border: 1px solid var(--col-border);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 11px;
+  box-shadow: var(--shadow-sm);
+}
+.phone-shell[data-theme="kids"] .lab-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+}
+.lab-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--col-primary);
+}
+.phone-shell[data-theme="kids"] .lab-card h3 { color: var(--kids-ink); }
+.lab-card p { font-size: 12.5px; color: var(--col-muted); line-height: 1.48; }
+.phone-shell[data-theme="kids"] .lab-card p { color: var(--kids-muted); }
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  direction: ltr;
+}
+.diff-box {
+  border-radius: 14px;
+  padding: 10px;
+  background: #F4F8FF;
+  border: 1px solid var(--col-border);
+  text-align: center;
+}
+.diff-box .flag { font-size: 12px; font-weight: 800; color: var(--col-muted); }
+.diff-box .ipa-big { font-family: var(--font-mono); font-size: 13px; color: var(--col-primary); font-weight: 700; margin: 4px 0; }
+.diff-box .hint { font-size: 11.5px; color: var(--col-muted); margin-bottom: 6px; }
+
+.pair-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.choice-btn {
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--col-border);
+  background: #FFFFFF;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--col-ink);
+  text-align: center;
+  transition: all 0.16s ease;
+}
+.choice-btn:active { transform: scale(0.97); }
+.choice-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.choice-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+.phone-shell[data-theme="kids"] .choice-btn {
+  border-color: rgba(255, 118, 178, 0.28);
+  border-radius: 16px;
+}
+
+/* Animated Native Slang Clip Card (GIF-style preview for Ages 10-16) */
+.clip-stage {
+  position: relative;
+  border-radius: 18px;
+  padding: 18px 14px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #FFE1EE 0%, #FFFFFF 52%, #DCF2FF 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  text-align: center;
+  overflow: hidden;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.clip-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--kids-pink-deep);
+  letter-spacing: 0.04em;
+}
+.clip-owl {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 18px rgba(59, 183, 245, 0.18);
+}
+.clip-stage.animating .clip-owl {
+  animation: clipBounce 0.7s ease-in-out infinite alternate;
+}
+@keyframes clipBounce {
+  from { transform: translateY(0) rotate(-4deg) scale(1); }
+  to { transform: translateY(-7px) rotate(4deg) scale(1.06); }
+}
+.clip-phrase {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--kids-ink);
+  direction: ltr;
+}
+.clip-stage.animating .clip-phrase {
+  animation: clipPulse 1.1s ease-in-out infinite;
+}
+@keyframes clipPulse {
+  0%, 100% { color: var(--kids-pink-deep); transform: scale(1); }
+  50% { color: var(--kids-bblue-deep); transform: scale(1.04); }
+}
+.clip-caption {
+  font-size: 12.5px;
+  color: var(--kids-muted);
+  font-weight: 600;
+}
+.clip-progress {
+  width: 75%;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.75);
+  overflow: hidden;
+}
+.clip-progress > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--kids-pink), var(--kids-bblue));
+}
+.clip-stage.animating .clip-progress > span {
+  animation: clipBar 2.8s linear infinite;
+}
+@keyframes clipBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}

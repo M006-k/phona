@@ -1,0 +1,160 @@
+/* Phona · Top bar: brand, EN/AR pill, learner toggle, icon buttons */
+
+/* Subtle top bar */
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  min-height: 60px;
+  flex-shrink: 0;
+  direction: ltr; /* keeps EN/AR toggle firmly in upper-right */
+}
+.phone-shell[data-theme="college"] .topbar {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--col-border);
+}
+.phone-shell[data-theme="kids"] .topbar {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Brand mark */
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--landing-blue);
+}
+.brand-chip svg { flex-shrink: 0; }
+.phone-shell[data-theme="college"] .brand-chip { color: var(--col-primary); }
+.phone-shell[data-theme="kids"] .brand-chip { color: var(--kids-pink-deep); }
+
+/* Soft-ended circular EN/AR pill toggle (upper-right) */
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--pill);
+  background: #FFFFFF;
+  border: 1.5px solid var(--porcelain-border);
+  box-shadow: var(--shadow-sm);
+  direction: ltr;
+}
+.phone-shell[data-theme="college"] .lang-pill {
+  border-color: var(--col-border);
+  background: #F4F8FF;
+}
+.phone-shell[data-theme="kids"] .lang-pill {
+  border-color: rgba(255, 118, 178, 0.35);
+  background: rgba(255, 255, 255, 0.88);
+}
+.lang-pill button {
+  padding: 5px 11px;
+  border-radius: var(--pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  transition: all 0.2s ease;
+}
+.lang-pill button.active {
+  background: var(--landing-blue);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(22, 72, 166, 0.25);
+}
+.phone-shell[data-theme="college"] .lang-pill button.active {
+  background: var(--col-primary);
+}
+.phone-shell[data-theme="kids"] .lang-pill button.active {
+  background: linear-gradient(135deg, var(--kids-pink), var(--kids-bblue));
+  box-shadow: 0 2px 8px rgba(255, 98, 165, 0.32);
+}
+
+/* Icon buttons */
+.icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 1px solid var(--porcelain-border);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.icon-btn:active { transform: scale(0.93); }
+.phone-shell[data-theme="college"] .icon-btn { border-color: var(--col-border); color: var(--col-primary); }
+.phone-shell[data-theme="kids"] .icon-btn {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--kids-pink-deep);
+}
+.notif-badge {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #E11D48;
+  border: 1.5px solid #FFFFFF;
+}
+
+/* Learner Toggle (College | Kids) */
+.learner-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--pill);
+  background: #E9EFFB;
+  border: 1px solid var(--col-border);
+  direction: ltr;
+}
+.phone-shell[data-theme="kids"] .learner-switch {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(59, 183, 245, 0.35);
+}
+.learner-switch button {
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--col-muted);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.phone-shell[data-theme="kids"] .learner-switch button { color: var(--kids-muted); }
+.learner-switch button.active-college {
+  background: var(--col-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 61, 140, 0.25);
+}
+.learner-switch button.active-kids {
+  background: linear-gradient(135deg, var(--kids-pink), #FF8DC1);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(255, 98, 165, 0.32);
+}
